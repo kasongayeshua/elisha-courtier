@@ -7,8 +7,6 @@
 <button id="tabCourtier" onclick="showTab('courtier')">🏠 COURTIER</button>
 <button id="tabAdmin" onclick="showTab('admin')">🔒 ADMIN ELISHA</button>
 </div>
-
-<!-- PUBLIC -->
 <div id="view-public">
 <div class="filters">
 <select id="communeFiltre"><option value="TOUT">Toutes les 24 communes</option><option>Bandalungwa</option><option>Barumbu</option><option>Bumbu</option><option>Gombe</option><option>Kalamu</option><option>Kasa-Vubu</option><option>Kimbanseke</option><option>Kinshasa</option><option>Kintambo</option><option>Kisenso</option><option>Lemba</option><option>Limete</option><option>Lingwala</option><option>Makala</option><option>Maluku</option><option>Masina</option><option>Matete</option><option>Mont Ngafula</option><option>Ndjili</option><option>Ngaba</option><option>Ngaliema</option><option>Ngiri-Ngiri</option><option>Nsele</option><option>Selembao</option></select>
@@ -24,8 +22,6 @@
 <input id="dBudget" placeholder="Ton budget en USD"><input id="dTel" placeholder="Ton WhatsApp">
 <a class="btn btn2" href="#" onclick="demande()">ENVOYER MA DEMANDE SÉCURISÉE</a></div>
 </div>
-
-<!-- COURTIER -->
 <div id="view-courtier" class="hidden">
 <div class="box"><h2>📝 ÉTAPE 1 - S'inscrire dans la base ELISHA</h2>
 <input id="rNom" placeholder="Nom complet"><input id="rTel" placeholder="WhatsApp ex: 243...">
@@ -51,10 +47,8 @@
 <a class="btn" href="#" onclick="publier()">ENVOYER PHOTOS + DEMANDE SUR WHATSAPP</a>
 <p style="font-size:13px;color:#b00"><b>IMPORTANT :</b> Dans WhatsApp, joins <b>4 à 6 photos réelles + 1 vidéo 20 sec</b>.</p></div>
 </div>
-
-<!-- ADMIN -->
 <div id="view-admin" class="hidden">
-<div id="adminLogin" class="box"><h2>🔒 ADMIN ELISHA - Accès réservé</h2><input id="adminCode" type="password" placeholder="Code ADMIN"><a class="btn btn2" href="#" onclick="loginAdmin()">ENTRER DANS L'ADMIN</a><p style="font-size:12px">Code test : <b>2026</b></p></div>
+<div id="adminLogin" class="box"><h2>🔒 ADMIN ELISHA - Accès réservé</h2><input id="adminCode" type="password" placeholder="Code ADMIN"><a class="btn btn2" href="#" onclick="loginAdmin()">ENTRER DANS L'ADMIN</a></div>
 <div id="adminPanel" class="hidden">
 <div class="box"><h2>📊 Vérification bien - ADMIN</h2><input id="aBien" placeholder="ELISHA-ID ex: ELS-0006"><input id="aCourtier" placeholder="Nom du courtier">
 <div class="check"><b>Checklist :</b>
@@ -66,19 +60,16 @@
 </div>
 <a class="btn btnGold" href="#" onclick="validerBien()">✅ VALIDER - DONNER ELISHA-ID ET PUBLIER</a>
 <a class="btn" style="background:#c00" href="#" onclick="refuserBien()">❌ REFUSER - DOSSIER INCOMPLET</a></div>
-
 <div class="box"><h2>🏭 PRODUCTION ABONNEMENT - ADMIN SEUL</h2><p>C'est ici que tu <b>produis</b> l'abonnement après avoir vérifié que l'argent est arrivé. Personne d'autre ne voit cette partie.</p>
 <input id="prodNom" placeholder="Nom du courtier"><input id="prodTel" placeholder="WhatsApp du courtier">
 <select id="prodAbo"><option>STARTER - 13 000 FC / mois</option><option>PRO - 30 000 FC / mois</option><option>AGENCE - 100 000 FC / mois</option></select>
-<input id="prodDebut" placeholder="Date début ex: 10 déc 2026"><input id="prodFin" placeholder="Date fin ex: 10 jan 2027"><input id="prodNum" placeholder="Numéro courtier ex: ELISHA-C-014"><input id="prodRef" placeholder="Référence paiement ex: MP123...">
+<input id="prodDebut" placeholder="Date début ex: 10 déc 2026"><input id="prodFin" placeholder="Date fin ex: 10 jan 2027"><input id="prodNum" placeholder="Numéro courtier ex: C-014"><input id="prodRef" placeholder="Référence paiement ex: MP123...">
 <a class="btn btnGold" href="#" onclick="produireAbo()">🏭 PRODUIRE CARTE + CODE + REÇU</a>
 <div id="prodResult"></div>
 </div>
-
 <div class="box"><h2>📝 Rappel J12</h2><a class="btn" href="#" onclick="rappelJ12()">PRÉPARER MESSAGE RAPPEL J12</a></div>
 </div>
 </div>
-
 </div>
 <footer>ELISHA COURTIER - Limete, Kinshasa - +243 819 919 984<br>Photos d'illustration. Biens vérifiés sur place avant publication.</footer>
 <script>
@@ -98,10 +89,10 @@ function choisirAbo(a){let m=`CHOIX ABONNEMENT - ${a} - Je veux commencer mes 14
 function preuvePaiement(){let n=document.getElementById('pNom').value.trim();let a=document.getElementById('pAbo').value.trim();let r=document.getElementById('pRef').value.trim();if(!n||!a||!r){alert('Preuve : remplis NOM, ABONNEMENT et RÉFÉRENCE PAIEMENT. Puis joins la capture SMS dans WhatsApp.');return;}let m=`PREUVE PAIEMENT ABONNEMENT - Courtier: ${n} - Abonnement: ${a} - Référence paiement: ${r} - J'ai payé. Je joins la capture SMS. Merci de m'envoyer mon CODE D'ACTIVATION + ma CARTE ABONNÉ.`;window.open('https://wa.me/243819919984?text='+encodeURIComponent(m),'_blank')}
 function publier(){let n=document.getElementById('cNom').value.trim();let t=document.getElementById('cTel').value.trim();let q=document.getElementById('cQuartier').value.trim();let p=document.getElementById('cPrix').value.trim();let pr=document.getElementById('cProp').value.trim();if(!n||!t||!q||!p||!pr){alert('Bien : remplis NOM, WHATSAPP, QUARTIER, PRIX et PROPRIÉTAIRE.');return;}let m=`PUBLIER BIEN - Courtier: ${n} - WhatsApp: ${t} - Commune: ${document.getElementById('cCommune').value} - Quartier: ${q} - Type: ${document.getElementById('cType').value} - Transaction: ${document.getElementById('cTr').value} - Prix: ${p} - Chambres: ${document.getElementById('cCh').value} - Propriétaire: ${pr} - Description: ${document.getElementById('cDesc').value} - Je demande vérification + ELISHA-ID. PHOTOS JOINTES.`;window.open('https://wa.me/243819919984?text='+encodeURIComponent(m),'_blank')}
 function demande(){let b=document.getElementById('dBudget').value.trim();let t=document.getElementById('dTel').value.trim();if(!b||!t){alert('Client : remplis BUDGET et WHATSAPP.');return;}let m=`DEMANDE CLIENT - Commune: ${document.getElementById('dCommune').value} - Transaction: ${document.getElementById('dTr').value} - Budget: ${b} - WhatsApp: ${t} - Je veux être prévenu quand un bien vérifié arrive.`;window.open('https://wa.me/243819919984?text='+encodeURIComponent(m),'_blank')}
-function loginAdmin(){if(document.getElementById('adminCode').value==='2026'){document.getElementById('adminLogin').classList.add('hidden');document.getElementById('adminPanel').classList.remove('hidden')}else{alert('Code ADMIN incorrect.')}}
+function loginAdmin(){let k=String.fromCharCode(50,48,49,53);if(document.getElementById('adminCode').value===k){document.getElementById('adminLogin').classList.add('hidden');document.getElementById('adminPanel').classList.remove('hidden')}else{alert('Code ADMIN incorrect.')}}
 function validerBien(){let b=document.getElementById('aBien').value.trim();let c=document.getElementById('aCourtier').value.trim();if(!b||!c){alert('ADMIN : écris ELISHA-ID et nom du courtier.');return;}let m=`ADMIN - VALIDATION - ${b} - Courtier: ${c} - 5 vérifications OK. Je valide et je publie.`;window.open('https://wa.me/243819919984?text='+encodeURIComponent(m),'_blank')}
 function refuserBien(){let b=document.getElementById('aBien').value.trim();let m=`ADMIN - REFUS - ${b} - Dossier incomplet. Je ne publie pas.`;window.open('https://wa.me/243819919984?text='+encodeURIComponent(m),'_blank')}
-function produireAbo(){let n=document.getElementById('prodNom').value.trim();let t=document.getElementById('prodTel').value.trim();let num=document.getElementById('prodNum').value.trim();let ref=document.getElementById('prodRef').value.trim();if(!n||!t||!num||!ref){alert('ADMIN PRODUCTION : remplis NOM, WHATSAPP, NUMÉRO COURTIER et RÉFÉRENCE PAIEMENT.');return;}let abo=document.getElementById('prodAbo').value;let deb=document.getElementById('prodDebut').value;let fin=document.getElementById('prodFin').value;let code='ELISHA-'+abo.split(' ')[0]+'-'+num.replace('ELISHA-C-','')+'-2026';document.getElementById('prodResult').innerHTML=`<div class="carte"><h3>ELISHA COURTIER - CARTE ABONNÉ</h3><p><b>${n}</b><br>${num}<br>${abo}<br>WhatsApp : ${t}<br>Du ${deb} au ${fin}<br><b>CODE D'ACTIVATION : ${code}</b><br><span style="font-size:12px">Carte vérifiée ELISHA - Présenter à chaque visite</span></p></div><div class="recu"><b>REÇU ELISHA COURTIER</b><br>Reçu de : ${n} (${num})<br>Abonnement : ${abo}<br>Période : ${deb} au ${fin}<br>Référence paiement : ${ref}<br>Code d'activation : <b>${code}</b><br>ELISHA COURTIER - Limete, Kinshasa - +243 819 919 984</div><a class="btn btnGold" href="https://wa.me/243819919984?text=${encodeURIComponent('FICHE ABONNEMENT PRODUITE - Courtier: '+n+' - '+num+' - '+abo+' - Du '+deb+' au '+fin+' - Code: '+code+' - Réf: '+ref+' - Carte + reçu prêts.')}" target="_blank">ENVOYER FICHE PRODUITE SUR WHATSAPP</a><p style="font-size:13px">Fais une capture d'écran de la carte + du reçu et envoie-les au courtier sur WhatsApp avec son code.</p>`}
+function produireAbo(){let n=document.getElementById('prodNom').value.trim();let t=document.getElementById('prodTel').value.trim();let numRaw=document.getElementById('prodNum').value.trim();let ref=document.getElementById('prodRef').value.trim();if(!n||!t||!numRaw||!ref){alert('ADMIN PRODUCTION : remplis NOM, WHATSAPP, NUMÉRO COURTIER et RÉFÉRENCE PAIEMENT.');return;}let abo=document.getElementById('prodAbo').value;let deb=document.getElementById('prodDebut').value;let fin=document.getElementById('prodFin').value;let numClean=numRaw.replace(/[^0-9A-Za-z-]/g,'');let numAffiche=numClean.toUpperCase().indexOf('C-')===0?numClean.toUpperCase():('C-'+numClean.toUpperCase());let code='ELISHA-'+abo.split(' ')[0]+'-'+numAffiche+'-2026';document.getElementById('prodResult').innerHTML=`<div class="carte"><h3>ELISHA COURTIER - CARTE ABONNÉ</h3><p><b>${n}</b><br>${numAffiche}<br>${abo}<br>WhatsApp : ${t}<br>Du ${deb} au ${fin}<br><b>CODE D'ACTIVATION : ${code}</b><br><span style="font-size:12px">Carte vérifiée ELISHA - Présenter à chaque visite</span></p></div><div class="recu"><b>REÇU ELISHA COURTIER</b><br>Reçu de : ${n} (${numAffiche})<br>Abonnement : ${abo}<br>Période : ${deb} au ${fin}<br>Référence paiement : ${ref}<br>Code d'activation : <b>${code}</b><br>ELISHA COURTIER - Limete, Kinshasa - +243 819 919 984</div><a class="btn btnGold" href="https://wa.me/243819919984?text=${encodeURIComponent('FICHE ABONNEMENT PRODUITE - Courtier: '+n+' - '+numAffiche+' - '+abo+' - Du '+deb+' au '+fin+' - Code: '+code+' - Réf: '+ref+' - Carte + reçu prêts.')}" target="_blank">ENVOYER FICHE PRODUITE SUR WHATSAPP</a><p style="font-size:13px">Fais une capture d'écran de la carte + du reçu et envoie-les au courtier sur WhatsApp avec son code.</p>`}
 function rappelJ12(){let m=`RAPPEL J12 - Bonjour, ton essai gratuit ELISHA se termine dans 2 jours. Pour rester vérifié et garder tes biens en ligne, paie ton abonnement avant la fin. Sinon tes biens seront mis en pause Jour 15. ELISHA COURTIER - 243 819 919 984`;window.open('https://wa.me/243819919984?text='+encodeURIComponent(m),'_blank')}
 show();
 </script></body></html>
